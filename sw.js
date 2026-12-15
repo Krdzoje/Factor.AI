@@ -26,30 +26,13 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(scope)) return;
-
-  const isNavigation = request.mode === 'navigate';
+  const root = new URL(scope).pathname;
+  const isHome = request.mode === 'navigate' && [root, root + 'index.html', root + 'index'].includes(url.pathname);
   const isManifest = url.href === manifest;
-  if (!isNavigation && !isManifest) return;
-
+  if (!isHome && !isManifest) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    if (isManifest) {
-      return (await cache.match(manifest)) || fetch(request);
-    }
-
-    // Try the requested route first while online; use the app shell offline.
-    try {
-      const response = await fetch(request);
-      if (response && response.ok) {
-        const copy = response.clone();
-        if (new URL(response.url).origin === self.location.origin) {
-          await cache.put(home, copy);
-        }
-        return response;
-      }
-    } catch (_) {
-      // Offline: continue with the cached application shell.
-    }
-    return (await cache.match(home)) || Response.error();
+    const cached = await cache.match(isManifest ? manifest : home);
+    return cached || fetch(request);
   })());
 });
