@@ -17,6 +17,8 @@ h2,h3,p{margin:0 0 10px}h2{font-size:clamp(1.25rem,5vw,1.7rem)}h3{font-size:1rem
 button,input,textarea{font:inherit}button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#172c34;color:var(--text);cursor:pointer;font-weight:650}button.primary,nav button[aria-pressed=true]{background:var(--accent);color:#082218;border-color:transparent}button:disabled{opacity:.55;cursor:wait}button.danger{color:#ffb7af}
 input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0a1720;color:var(--text)}textarea{min-height:96px;resize:vertical}input[type=file]{overflow:hidden}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}article:last-child{padding-bottom:0}article .row{margin-top:10px}blockquote{margin:8px 0;padding-left:12px;border-left:2px solid var(--accent);white-space:pre-wrap}.snippet{white-space:pre-wrap}.spaced{margin-top:14px}.status{min-height:1.6em;overflow-wrap:anywhere}.status[data-error=true]{color:#ffb7af}.grow{flex:1;min-width:0}[hidden]{display:none!important}@media(max-width:660px){.grid{grid-template-columns:1fr}}
+/* FACTOR.AI v1.1 chat-first layout */
+html,body{height:100%;min-height:100%;overscroll-behavior-y:contain}body{min-height:100dvh}main{width:min(1060px,100%);min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}header{flex:none;padding:6px 2px 12px}nav{flex:none;margin:8px 0 10px;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}nav button{white-space:nowrap;flex:none}#status{flex:none}#app{display:flex;flex:1;min-height:0}#search{display:flex;flex-direction:column;flex:1;min-height:0;padding:0;overflow:hidden;border-radius:20px}#search>h2,#search>p.muted:first-of-type{display:none}#search-form{order:2;flex:none;padding:10px;border-top:1px solid var(--line);background:rgba(8,24,21,.45)}#search-form>label{display:none}#search-form .row:first-of-type{flex-wrap:nowrap}#query{min-width:0;min-height:54px;border-radius:16px}#search-form button.primary{min-width:88px;min-height:54px;border-radius:16px}#quick-commands{gap:7px;flex-wrap:wrap;margin-top:8px}#quick-commands button{font-size:.86rem;min-height:36px;border-radius:999px;padding:5px 12px}#language-note{font-size:.8rem;margin:5px 2px 0}#results{order:1;flex:1;min-height:0;overflow-y:auto;padding:14px 12px;scroll-behavior:smooth}#results:empty:before{content:"Razgovor s FACTOR.AI";display:block;color:var(--muted);font-weight:700;font-size:1.15rem;margin:4px 0 12px}#results .chat-row{display:flex;margin:12px 0;gap:8px;align-items:flex-end}#results .chat-row.user{justify-content:flex-end}#results .chat-bubble{max-width:min(90%,720px);padding:12px 15px;border-radius:18px;background:#172c34;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}#results .chat-row.user .chat-bubble{background:#204638;border-color:#315e4c;border-bottom-right-radius:5px}#results .chat-row.assistant .chat-bubble{border-bottom-left-radius:5px}#results .chat-bubble h3{font-size:1rem;margin:0 0 8px;color:var(--accent)}#results .chat-bubble p{white-space:pre-wrap;margin:0 0 8px}#results .chat-bubble small{display:block;margin-top:8px}#results .chat-bubble img{display:block;max-width:min(220px,100%);max-height:260px;object-fit:contain;border-radius:12px;margin:8px 0}#library,#settings{width:100%;overflow:auto}@media(min-width:700px){#app{min-height:600px}#search{min-height:600px}}@media(max-width:660px){main{height:100dvh;min-height:100dvh;padding-bottom:max(8px,env(safe-area-inset-bottom))}header .brand{font-size:1.8rem}#status{font-size:.82rem;min-height:1.2em}#results{padding:10px 8px}#results .chat-bubble{max-width:94%;padding:11px 13px}#search-form{padding:9px}#search-form button.primary{min-width:78px}}
 </style>
 </head>
 <body>
@@ -28,25 +30,25 @@ article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}a
 <small id="offline">Priprema rada bez interneta…</small>
 </header>
 <nav aria-label="Sekcije aplikacije">
-<button type="button" data-tab="search" aria-pressed="true">Pretraga</button>
+<button type="button" data-tab="search" aria-pressed="true">Chat</button>
 <button type="button" data-tab="library" aria-pressed="false">Biblioteka</button>
-<button type="button" data-tab="settings" aria-pressed="false">Poruke i prenos</button>
+<button type="button" data-tab="settings" aria-pressed="false">Historija i prenos</button>
 </nav>
 <p id="status" class="status muted" role="status"></p>
 <fieldset id="app" disabled style="border:0;padding:0;margin:0;min-width:0">
 <section id="search" class="panel">
-<h2>Pretraži svoju biblioteku</h2>
-<p class="muted">Upiši pitanje ili ključne riječi. Rezultati prikazuju odlomke i izvore sa ovog uređaja.</p>
+<h2>Chat</h2>
+<p class="muted">Razgovaraj s FACTOR.AI. Odgovori se zasnivaju na tvojoj lokalnoj biblioteci.</p>
 <form id="search-form">
 <label for="query">Pitaj FACTOR.AI</label>
-<div class="row"><input id="query" class="grow" type="search" required placeholder="Postavi pitanje ili napiši komandu…"><button class="primary">Pošalji</button></div>
+<div class="row"><input id="query" class="grow" type="search" required placeholder="Napiši poruku…"><button class="primary">Pošalji</button></div>
 <div class="row spaced" id="quick-commands" aria-label="Brze komande">
 <button type="button" data-command="Ispitaj me">Ispitaj me</button>
 <button type="button" data-command="Daj drugi">Daj drugi</button>
 <button type="button" data-command="Daj trag">Daj trag</button>
 <button type="button" data-command="Koje fajlove imam?">Moji fajlovi</button>
 </div>
-<p class="muted spaced" id="language-note">Jezik se prepoznaje automatski iz pitanja.</p>
+<label class="muted" for="chat-attachment" style="font-size:.82rem;margin-top:8px">＋ Dodaj sliku ili dokument uz poruku</label><input id="chat-attachment" type="file" accept="image/*,.txt,.md,.pdf,.doc,.docx" style="font-size:.82rem"><p class="muted spaced" id="language-note">Jezik se prepoznaje automatski iz pitanja.</p>
 </form>
 <div id="results" class="spaced" aria-live="polite"></div>
 </section>
@@ -95,6 +97,9 @@ article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}a
 const get = id => document.getElementById(id);
 const plainExtensions = /\.(txt|md|markdown|csv|tsv|json|jsonl|xml|ya?ml|log|ini|srt|vtt|rst|tex|text|html?)$/i;
 const defaultMessages = ['Evo šta sam pronašao:', 'Prema tvojoj biblioteci:', 'Ovo su najvažnije informacije:'];
+const humanOpeners = ['Razumijem šta tražiš. Evo šta mogu pronaći:','Hajde da pogledamo zajedno.','Naravno — provjerio sam tvoju biblioteku.','Evo šta je najbitnije:','Dobro pitanje. U sačuvanim materijalima našao sam ovo:','Pogledaj ovaj dio:','Imam nekoliko korisnih informacija za tebe:','Evo odgovora na osnovu tvojih fajlova:','Da pojednostavimo:','Pronašao sam nešto što bi moglo pomoći:','Ukratko, ovo kaže tvoj materijal:','Evo kako to možemo razumjeti:','Provjerio sam dostupne izvore. Ovo je relevantno:','Idemo korak po korak:','Ovo je najbliže odgovoru u tvojoj biblioteci:','Našao sam sljedeće:','Hajmo to razložiti:','Dobra tema — evo šta piše u izvorima:','Prema onome što si sačuvao:','Evo konkretnog odgovora:','Da ti objasnim jednostavnije:','Povezao sam relevantne odlomke:','Ovo su dijelovi koji odgovaraju pitanju:','Evo šta je korisno izdvojiti:','Pogledajmo činjenice iz materijala:','Mogu ti izdvojiti ovo:','Odgovor se nalazi u ovim dijelovima:','Pronašao sam nekoliko tragova:','Evo najjasnijeg objašnjenja koje izvori podržavaju:','Da ne komplikujemo:'];
+const humanClosers = ['Ako želiš, možemo proći i sljedeći dio.','Mogu ti ovo objasniti i jednostavnijim riječima.','Najvažnije je da zapamtiš suštinu.','Oslonio sam se na sačuvani materijal, ne na pretpostavke.','Ako pošalješ još konteksta, mogu preciznije povezati informacije.','Ovo je ono što trenutno mogu potvrditi iz tvoje biblioteke.','Možemo nastaviti odavde.','Ako ti treba, mogu napraviti i kratku verziju za učenje.','Tu sam da razjasnimo dio koji nije jasan.','Pogledaj i navedeni izvor za puni kontekst.'];
+let conversation=[];
 const packageFormat = 'FACTOR.AI';
 let database;
 let records = [];
@@ -359,15 +364,12 @@ function findMatches(query) {
   return hits.sort((a,b) => b.score-a.score || b.record.updatedAt-a.record.updatedAt).slice(0,12);
 }
 
-function appendAnswer(title, body, lang='bs', source=null) {
-  const result = get('results');
-  result.replaceChildren();
-  const card = node('article');
-  card.append(node('h3',title));
-  card.append(node('p',body,'snippet'));
-  if (source) card.append(node('small',source,'muted'));
-  result.append(card);
-}
+function rememberChat(role,text,extra=null){conversation.push({role,text,extra});if(conversation.length>80)conversation=conversation.slice(-80);try{localStorage.setItem('factor-ai-chat-v1',JSON.stringify(conversation));}catch{}}
+function restoreChat(){try{const saved=JSON.parse(localStorage.getItem('factor-ai-chat-v1')||'[]');if(Array.isArray(saved))conversation=saved.slice(-80);}catch{conversation=[];}}
+function drawChat(){const result=get('results');result.replaceChildren();for(const item of conversation){const row=node('div',undefined,'chat-row '+(item.role==='user'?'user':'assistant'));const bubble=node('div',undefined,'chat-bubble');if(item.role==='assistant'&&item.extra?.title)bubble.append(node('h3',item.extra.title));bubble.append(node('p',item.text));if(item.extra?.source)bubble.append(node('small',item.extra.source,'muted'));if(item.extra?.imageUrl){const img=node('img');img.src=item.extra.imageUrl;img.alt='Priložena slika';bubble.append(img);}row.append(bubble);result.append(row);}result.scrollTop=result.scrollHeight;}
+function variedOpener(lang){const list=lang==='en'?['I see what you mean. Here is what I found:','Let’s look at it together.','Good question — I checked your library.','Here’s the useful part:','I found a few relevant details:']:lang==='ar'?['فهمت ما تبحث عنه. إليك ما وجدته:','دعنا نراجع ذلك معًا.','سؤال جيد، تحققت من مكتبتك.','إليك الجزء المهم:','وجدت بعض المعلومات المفيدة:']:humanOpeners;return list[Math.floor(Math.random()*list.length)];}
+function variedCloser(lang){const list=lang==='en'?['If you want, we can go through the next part.','I can also explain this more simply.','That is what your saved material supports.','We can continue from here.','Send more context if you want a more precise answer.']:lang==='ar'?['إذا أردت، يمكننا متابعة الجزء التالي.','يمكنني شرح ذلك بطريقة أبسط.','هذا ما يدعمه المحتوى المحفوظ لديك.','يمكننا المتابعة من هنا.','أرسل مزيدًا من السياق للحصول على إجابة أدق.']:humanClosers;return list[Math.floor(Math.random()*list.length)];}
+function appendAnswer(title, body, lang='bs', source=null) {rememberChat('assistant',String(body||''),{title,source});drawChat();}
 
 function renderFilesAnswer(lang) {
   const t=languageText[lang];
@@ -395,7 +397,6 @@ function renderQuiz(lang) {
 
 function renderSearch() {
   const result = get('results');
-  result.replaceChildren();
   if (!activeQuery) return;
   const lang=detectLanguage(activeQuery), t=languageText[lang];
   get('language-note').textContent = lang==='en'?'Detected language: English. Responses follow your question.':lang==='ar'?'تم اكتشاف اللغة العربية.':'Prepoznat jezik: bosanski. Odgovori prate jezik tvog pitanja.';
@@ -432,28 +433,13 @@ function renderSearch() {
   const allSentences=top.flatMap(hit=>excerpts(hit.record.text||hit.record.content||'').map(sentence=>({sentence,record:hit.record,score:scoreText(sentence,termsFor(activeQuery))}))).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
   const selected=[]; const seen=new Set();
   for(const item of allSentences){const key=normalize(item.sentence).slice(0,120);if(!seen.has(key)){seen.add(key);selected.push(item);if(selected.length>=5)break;}}
-  const intro=messages[Math.floor(Math.random()*messages.length)]?.text || (lang==='en'?'Here is what I found:':'Evo šta sam pronašao:');
+  const intro=variedOpener(lang);
   const answer=selected.length?selected.map((x,i)=>`${i+1}. ${x.sentence.trim()}\n   (${locationLabel(x.record)})`).join('\n\n'):(best.excerpt||t.noText);
-  appendAnswer(intro,answer,lang);
-  const note=node('p',lang==='en'?'I based this response only on the files saved on this device.':lang==='ar'?'اعتمد هذا الرد فقط على الملفات المحفوظة على هذا الجهاز.':'Odgovor je sastavljen samo iz fajlova sačuvanih na ovom uređaju.','muted spaced');
-  result.append(note);
-  for(const hit of top){
-    const card=node('article');
-    card.append(node('h3',locationLabel(hit.record)));
-    if(hit.excerpt) card.append(node('blockquote',hit.excerpt));
-    else card.append(node('p',t.noText,'muted'));
-    const buttons=node('div',undefined,'row');
-    buttons.append(action(lang==='en'?'Open source':lang==='ar'?'افتح المصدر':'Prikaži izvor',()=>{tab('library');const el=get('record-'+hit.record.id);if(el){el.tabIndex=-1;el.focus();el.scrollIntoView({block:'center'});}}));
-    if(hit.record.blob) buttons.append(action(lang==='en'?'Download':lang==='ar'?'تحميل':'Preuzmi',()=>download(hit.record.blob,hit.record.title)));
-    card.append(buttons);result.append(card);
-  }
+  appendAnswer(intro,answer+'\n\n'+variedCloser(lang),lang);
+
 }
 
-for(const button of document.querySelectorAll('[data-command]')) button.addEventListener('click',()=>{
-  get('query').value=button.dataset.command;
-  activeQuery=button.dataset.command;
-  renderSearch();
-});
+for(const button of document.querySelectorAll('[data-command]')) button.addEventListener('click',()=>{get('query').value=button.dataset.command;get('search-form').requestSubmit();});
 
 async function readText(file) {
   if (!plainExtensions.test(file.name) && !file.type.startsWith('text/')) return '';
@@ -468,10 +454,10 @@ async function readText(file) {
 }
 
 get('search-form').onsubmit = event => {
-  event.preventDefault();
-  activeQuery = get('query').value.trim();
-  renderSearch();
+  event.preventDefault();activeQuery=get('query').value.trim();if(!activeQuery)return;
+  rememberChat('user',activeQuery);drawChat();get('query').value='';renderSearch();
 };
+get('chat-attachment').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;if(file.type.startsWith('image/')){const url=URL.createObjectURL(file);rememberChat('user','Priložena slika: '+file.name,{imageUrl:url});drawChat();status('Slika je prikazana u razgovoru. Za stvarnu AI analizu slike potrebna je povezana multimodalna AI usluga; ova offline verzija ne može sama prepoznati sadržaj slike.',true);}else{const content=await readText(file);rememberChat('user','Priložen dokument: '+file.name);if(content){const entry={id:newId(),kind:'file',title:file.name,text:'',source:'Prilog iz chata',content,blob:file.slice(0,file.size,file.type),updatedAt:Date.now()};await save('records',[entry]);await refresh();appendAnswer('Dokument je dodan u biblioteku','Uspješno sam pročitao tekstualni sadržaj dokumenta. Sada ga možeš pretraživati kroz chat.','bs',file.name);}else status('Tekst ovog dokumenta nije moguće pročitati direktno offline. Dodaj prepis ili opis u Biblioteku.',true);drawChat();}event.target.value='';});
 
 get('note-form').onsubmit = event => {
   event.preventDefault();
@@ -610,6 +596,7 @@ get('import-form').onsubmit = event => {
 };
 
 async function start() {
+  restoreChat();drawChat();
   try {
     database = await openDatabase();
     database.onversionchange = () => {
