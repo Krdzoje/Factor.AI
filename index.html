@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081815">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FACTOR.AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>FACTOR.AI</title>
+<style>
+:root{color-scheme:dark;--bg:#081815;--panel:#101f2a;--line:#29453f;--text:#edf8f2;--muted:#afc5bf;--accent:#78f0b2;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#133d30,transparent 52%),linear-gradient(145deg,var(--bg),#0b1528);min-height:100vh;color:var(--text)}main{width:min(1060px,100%);margin:auto;padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}.brand{display:flex;align-items:center;gap:0;color:var(--accent);font-size:clamp(1.6rem,6vw,2.2rem);font-weight:850;letter-spacing:.035em;line-height:1;margin:0}.brand svg{width:.95em;height:.95em;flex:none}
+nav{margin:24px 0 16px;gap:8px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,28px)}.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}
+h2,h3,p{margin:0 0 10px}h2{font-size:clamp(1.25rem,5vw,1.7rem)}h3{font-size:1rem}.muted,small{color:var(--muted)}label{display:block;font-weight:650;margin:12px 0 5px}
+button,input,textarea{font:inherit}button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#172c34;color:var(--text);cursor:pointer;font-weight:650}button.primary,nav button[aria-pressed=true]{background:var(--accent);color:#082218;border-color:transparent}button:disabled{opacity:.55;cursor:wait}button.danger{color:#ffb7af}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0a1720;color:var(--text)}textarea{min-height:96px;resize:vertical}input[type=file]{overflow:hidden}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+article{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}article:last-child{padding-bottom:0}article .row{margin-top:10px}blockquote{margin:8px 0;padding-left:12px;border-left:2px solid var(--accent);white-space:pre-wrap}.snippet{white-space:pre-wrap}.spaced{margin-top:14px}.status{min-height:1.6em;overflow-wrap:anywhere}.status[data-error=true]{color:#ffb7af}.grow{flex:1;min-width:0}[hidden]{display:none!important}@media(max-width:660px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 class="brand" aria-label="FACTOR.AI">
+<svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 25V6a3 3 0 0 1 3-3h9l-4 4 4 4 4-4v3a4 4 0 0 1-4 4h-7v3h6v4h-6v4Z" fill="currentColor"/></svg><span aria-hidden="true">ACT</span><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m11 2-.7 3-2 .9-2.7-1.6-3 3 1.6 2.7-.9 2-3 .7v4.2l3 .7.9 2-1.6 2.7 3 3 2.7-1.6 2 .9.7 3h4.2l.7-3 2-.9 2.7 1.6 3-3-1.6-2.7.9-2 3-.7v-4.2l-3-.7-.9-2 1.6-2.7-3-3-2.7 1.6-2-.9-.7-3Z" fill="currentColor"/><circle cx="13.1" cy="14.8" r="5.4" fill="#103027"/></svg><span aria-hidden="true">R.AI</span>
+</h1>
+<small id="offline">Priprema rada bez interneta…</small>
+</header>
+<nav aria-label="Sekcije aplikacije">
+<button type="button" data-tab="search" aria-pressed="true">Pretraga</button>
+<button type="button" data-tab="library" aria-pressed="false">Biblioteka</button>
+<button type="button" data-tab="settings" aria-pressed="false">Poruke i prenos</button>
+</nav>
+<p id="status" class="status muted" role="status"></p>
+<details class="panel spaced" id="iphone-install">
+  <summary style="cursor:pointer;font-weight:700">Instalacija na iPhone / offline rad</summary>
+  <ol>
+    <li>Otvori ovaj HTTPS link direktno u <strong>Safari</strong>.</li>
+    <li>Pritisni <strong>Dijeli</strong> (kvadrat sa strelicom prema gore).</li>
+    <li>Izaberi <strong>Add to Home Screen / Dodaj na početni ekran</strong>.</li>
+    <li>Potvrdi sa <strong>Add / Dodaj</strong>, pa pokreći FACTOR.AI sa nove ikone.</li>
+    <li>Prvo otvaranje obavi uz internet i sačekaj poruku „Spremno za offline rad”.</li>
+  </ol>
+  <p class="muted">Offline su dostupni interfejs, lokalna biblioteka i sačuvani fajlovi. Online AI usluge zahtijevaju internet.</p>
+</details>
+<fieldset id="app" disabled style="border:0;padding:0;margin:0;min-width:0">
+<section id="search" class="panel">
+<h2>Pretraži svoju biblioteku</h2>
+<p class="muted">Upiši pitanje ili ključne riječi. Rezultati prikazuju odlomke i izvore sa ovog uređaja.</p>
+<form id="search-form">
+<label for="query">Šta tražiš?</label>
+<div class="row"><input id="query" class="grow" type="search" required><button class="primary">Pretraži</button></div>
+</form>
+<div id="results" class="spaced" aria-live="polite"></div>
+</section>
+<section id="library" class="grid" hidden>
+<form id="note-form" class="panel">
+<h2>Dodaj tekst</h2>
+<label for="note-title">Naslov</label><input id="note-title" required>
+<label for="note-source">Izvor ili broj stranice</label><input id="note-source" placeholder="Npr. Biologija, str. 24">
+<label for="note-body">Tekst ili bilješka</label><textarea id="note-body" required></textarea>
+<button class="primary spaced">Sačuvaj tekst</button>
+</form>
+<form id="files-form" class="panel">
+<h2>Dodaj datoteke</h2>
+<p class="muted">Slike, PDF, Word, ZIP i ostali formati čuvaju se u izvornom obliku. Za skenove i dokumente možeš dodati prepis ili opis za pretragu.</p>
+<label for="files">Izaberi datoteke</label><input id="files" type="file" multiple required>
+<button class="primary spaced">Sačuvaj datoteke</button>
+</form>
+<div class="panel wide"><h2>Sačuvano <small id="count"></small></h2><div id="items"></div></div>
+</section>
+<section id="settings" class="grid" hidden>
+<div class="panel">
+<h2>Sistemske poruke</h2>
+<p class="muted">Uvod u rezultate pretrage. Kada ima više poruka, aplikacija izabere jednu iz liste.</p>
+<form id="message-form">
+<label for="message">Nova poruka</label>
+<div class="row"><input id="message" class="grow" required maxlength="200" placeholder="Evo odgovora:"><button class="primary">Dodaj</button></div>
+</form>
+<div id="messages" class="spaced"></div>
+</div>
+<div class="panel">
+<h2>Prenos podataka</h2>
+<p class="muted">JSON paket obuhvata bilješke, sistemske poruke i originalne datoteke. Uvoz spaja zapise. Kod istog ID-a zadržava se novija verzija.</p>
+<button id="export" type="button">Izvoz JSON</button>
+<form id="import-form" class="spaced">
+<label for="import-file">JSON paket sa drugog uređaja</label>
+<input id="import-file" type="file" accept=".json,application/json" required>
+<button class="primary spaced">Uvoz JSON</button>
+</form>
+</div>
+</section>
+</fieldset>
+</main>
+<script>
+'use strict';
+
+const get = id => document.getElementById(id);
+const plainExtensions = /\.(txt|md|markdown|csv|tsv|json|jsonl|xml|ya?ml|log|ini|srt|vtt|rst|tex|text|html?)$/i;
+const defaultMessages = ['Evo odgovora:', 'Pronađeno u tvojoj biblioteci:'];
+const packageFormat = 'FACTOR.AI';
+let database;
+let records = [];
+let messages = [];
+let activeQuery = '';
+let working = false;
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('factor-ai-local', 1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore('records', {keyPath:'id'});
+      const store = request.result.createObjectStore('messages', {keyPath:'id'});
+      defaultMessages.forEach((text, index) => store.add({id:'default-' + index, text, updatedAt:0}));
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Zatvori ostale prozore aplikacije pa osvježi stranicu.'));
+  });
+}
+
+function transaction(stores, mode, run) {
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(stores, mode);
+    tx.oncomplete = resolve;
+    tx.onabort = () => reject(tx.error || new Error('Promjena nije sačuvana.'));
+    try {
+      run(tx);
+    } catch (error) {
+      tx.abort();
+      reject(error);
+    }
+  });
+}
+
+async function refresh() {
+  let recordRequest;
+  let messageRequest;
+  await transaction(['records','messages'], 'readonly', tx => {
+    recordRequest = tx.objectStore('records').getAll();
+    messageRequest = tx.objectStore('messages').getAll();
+  });
+  records = recordRequest.result.filter(entry => !entry.deleted).sort((a,b) => b.updatedAt - a.updatedAt);
+  messages = messageRequest.result.filter(entry => !entry.deleted).sort((a,b) => a.updatedAt - b.updatedAt);
+  renderLibrary();
+  renderMessages();
+  renderSearch();
+  return {records:recordRequest.result, messages:messageRequest.result};
+}
+
+function status(text, error = false) {
+  get('status').textContent = text;
+  get('status').dataset.error = error;
+}
+
+async function perform(task) {
+  if (working) return;
+  working = true;
+  get('app').disabled = true;
+  status('Obrada je u toku…');
+  try {
+    status(await task());
+  } catch (error) {
+    status(error.name === 'QuotaExceededError'
+      ? 'Nema dovoljno prostora za ovu promjenu. Oslobodi prostor pa pokušaj ponovo.'
+      : (error.message || 'Došlo je do greške.'), true);
+  } finally {
+    get('app').disabled = false;
+    working = false;
+  }
+}
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function action(text, handler, className) {
+  const button = node('button', text, className);
+  button.type = 'button';
+  button.addEventListener('click', handler);
+  return button;
+}
+
+function tab(id) {
+  document.querySelectorAll('[data-tab]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.tab === id));
+    get(button.dataset.tab).hidden = button.dataset.tab !== id;
+  });
+}
+document.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => tab(button.dataset.tab));
+
+function newId() {
+  return crypto.randomUUID();
+}
+
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = node('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function save(store, values) {
+  return transaction([store], 'readwrite', tx => {
+    const table = tx.objectStore(store);
+    values.forEach(value => table.put(value));
+  });
+}
+
+async function remove(store, item) {
+  if (!confirm('Obrisati „' + (item.title || item.text) + '“?')) return;
+  await perform(async () => {
+    await save(store, [{id:item.id, deleted:true, updatedAt:Date.now()}]);
+    await refresh();
+    return 'Obrisano.';
+  });
+}
+
+function locationLabel(record) {
+  return record.source ? record.title + ' · ' + record.source : record.title;
+}
+
+function fileSize(size) {
+  if (size < 1024) return size + ' B';
+  if (size < 1048576) return (size / 1024).toFixed(1) + ' KB';
+  return (size / 1048576).toFixed(1) + ' MB';
+}
+
+function detailsEditor(record, card) {
+  const box = node('details', undefined, 'spaced');
+  box.append(node('summary', record.kind === 'file' ? 'Uredi izvor i pretraživi opis' : 'Uredi bilješku'));
+  const form = node('form');
+  const source = node('input');
+  source.value = record.source;
+  const text = node('textarea');
+  text.value = record.text;
+  const sourceLabel = node('label','Izvor ili broj stranice');
+  sourceLabel.append(source);
+  const textLabel = node('label', record.kind === 'file' ? 'Opis ili prepis' : 'Tekst');
+  textLabel.append(text);
+  text.required = record.kind === 'note';
+  const submit = node('button','Sačuvaj promjene','primary spaced');
+  form.append(sourceLabel,textLabel,submit);
+  form.onsubmit = event => {
+    event.preventDefault();
+    perform(async () => {
+      const updated = {...record, source:source.value.trim(), text:text.value.trim(), updatedAt:Date.now()};
+      if (record.kind === 'note' && !updated.text) throw new Error('Upiši tekst bilješke.');
+      await save('records',[updated]);
+      await refresh();
+      return 'Promjene su sačuvane.';
+    });
+  };
+  box.append(form);
+  card.append(box);
+}
+
+function renderLibrary() {
+  const container = get('items');
+  container.replaceChildren();
+  get('count').textContent = '(' + records.length + ')';
+  if (!records.length) container.append(node('p','Biblioteka je prazna.','muted'));
+  for (const record of records) {
+    const card = node('article');
+    card.id = 'record-' + record.id;
+    card.append(node('h3', locationLabel(record)));
+    const text = record.text || record.content || '';
+    if (text) card.append(node('p', text.length > 240 ? text.slice(0,240) + '…' : text,'snippet'));
+    const buttons = node('div',undefined,'row');
+    if (record.blob) {
+      card.append(node('small', (record.blob.type || 'Datoteka') + ' · ' + fileSize(record.blob.size)));
+      buttons.append(action('Preuzmi', () => download(record.blob, record.title)));
+    }
+    buttons.append(action('Obriši', () => remove('records',record),'danger'));
+    card.append(buttons);
+    detailsEditor(record,card);
+    container.append(card);
+  }
+}
+
+function renderMessages() {
+  const container = get('messages');
+  container.replaceChildren();
+  if (!messages.length) container.append(node('p','Lista poruka je prazna.','muted'));
+  for (const message of messages) {
+    const row = node('article',undefined,'row');
+    row.append(node('span',message.text,'grow'),action('Obriši', () => remove('messages',message),'danger'));
+    container.append(row);
+  }
+}
+
+function normalize(text) {
+  return text.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/\p{M}/gu,'');
+}
+
+const stopWords = new Set('a da do i iz je jel jesu kada kako ko koja koje koji li mi na nam o od pa po sam se si sta sto su u uz za gdje'.split(' '));
+
+function termsFor(query) {
+  const words = normalize(query).match(/[\p{L}\p{N}]+/gu) || [];
+  const terms = words.filter(word => !stopWords.has(word));
+  return [...new Set(terms.length ? terms : words)];
+}
+
+function excerpts(text) {
+  return text.match(/[^\n.!?]+[.!?]*|[.!?]+/g)?.flatMap(part => {
+    const clean = part.trim();
+    return clean ? (clean.match(/.{1,420}(?:\s|$)|.{1,420}/gu) || []) : [];
+  }) || [];
+}
+
+function findMatches(query) {
+  const terms = termsFor(query);
+  const score = value => {
+    const normalized = normalize(value);
+    return terms.reduce((total, term) => total + Number(normalized.includes(term)),0);
+  };
+  const hits = [];
+  for (const record of records) {
+    const metadata = score(locationLabel(record));
+    let bestText = '';
+    let bestScore = 0;
+    for (const part of excerpts([record.text,record.content].filter(Boolean).join('\n'))) {
+      const value = score(part);
+      if (value > bestScore) {
+        bestScore = value;
+        bestText = part.trim();
+      }
+    }
+    if (metadata || bestScore) hits.push({record, excerpt:bestText, score:metadata + bestScore * 2});
+  }
+  return hits.sort((a,b) => b.score - a.score || b.record.updatedAt - a.record.updatedAt).slice(0,10);
+}
+
+function renderSearch() {
+  const result = get('results');
+  result.replaceChildren();
+  if (!activeQuery) return;
+  const hits = findMatches(activeQuery);
+  if (!hits.length) {
+    result.append(node('p','Nema rezultata za „' + activeQuery + '“.','muted'));
+    return;
+  }
+  const intro = messages[Math.floor(Math.random() * messages.length)]?.text || 'Rezultati pretrage';
+  result.append(node('h3',intro));
+  for (const {record,excerpt} of hits) {
+    const card = node('article');
+    card.append(node('h3',locationLabel(record)));
+    card.append(excerpt ? node('blockquote',excerpt) : node('p','Podudaranje u naslovu ili oznaci izvora.','muted'));
+    const buttons = node('div',undefined,'row');
+    buttons.append(action('Prikaži izvor', () => {
+      tab('library');
+      const source = get('record-' + record.id);
+      source.tabIndex = -1;
+      source.focus();
+      source.scrollIntoView({block:'center'});
+    }));
+    if (record.blob) buttons.append(action('Preuzmi izvor', () => download(record.blob,record.title)));
+    card.append(buttons);
+    result.append(card);
+  }
+}
+
+async function readText(file) {
+  if (!plainExtensions.test(file.name) && !file.type.startsWith('text/')) return '';
+  const content = await file.text();
+  if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') return content;
+  // A template keeps imported HTML inert while its visible text is extracted.
+  const template = document.createElement('template');
+  template.innerHTML = content;
+  template.content.querySelectorAll('script,style,iframe,head').forEach(element => element.remove());
+  template.content.querySelectorAll('p,div,br,li,h1,h2,h3,h4,section,tr,td').forEach(element => element.append('\n'));
+  return template.content.textContent.trim();
+}
+
+get('search-form').onsubmit = event => {
+  event.preventDefault();
+  activeQuery = get('query').value.trim();
+  renderSearch();
+};
+
+get('note-form').onsubmit = event => {
+  event.preventDefault();
+  perform(async () => {
+    const title = get('note-title').value.trim();
+    const text = get('note-body').value.trim();
+    if (!title || !text) throw new Error('Upiši naslov i tekst.');
+    await save('records',[{id:newId(), kind:'note', title, text, source:get('note-source').value.trim(), updatedAt:Date.now()}]);
+    event.target.reset();
+    await refresh();
+    return 'Tekst je sačuvan.';
+  });
+};
+
+get('files-form').onsubmit = event => {
+  event.preventDefault();
+  perform(async () => {
+    const files = [...get('files').files];
+    const entries = [];
+    for (const file of files) {
+      entries.push({id:newId(), kind:'file', title:file.name, text:'', source:'', content:await readText(file),
+        blob:file.slice(0,file.size,file.type), updatedAt:Date.now()});
+    }
+    await save('records',entries);
+    event.target.reset();
+    await refresh();
+    return 'Sačuvano datoteka: ' + entries.length + '.';
+  });
+};
+
+get('message-form').onsubmit = event => {
+  event.preventDefault();
+  perform(async () => {
+    const text = get('message').value.trim();
+    if (!text) throw new Error('Upiši poruku.');
+    await save('messages',[{id:newId(), text, updatedAt:Date.now()}]);
+    event.target.reset();
+    await refresh();
+    return 'Poruka je dodana.';
+  });
+};
+
+function encodeBlob(blob) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+function decodeBlob(data, type) {
+  if (typeof data !== 'string' || typeof type !== 'string') throw new Error('Paket sadrži neispravnu datoteku.');
+  const chunks = [];
+  for (let index = 0; index < data.length; index += 65536) {
+    const decoded = atob(data.slice(index,index + 65536));
+    chunks.push(Uint8Array.from(decoded, char => char.charCodeAt(0)));
+  }
+  return new Blob(chunks,{type});
+}
+
+function validateEntry(entry, store) {
+  if (!entry || typeof entry.id !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(entry.id)
+      || !Number.isSafeInteger(entry.updatedAt) || entry.updatedAt < 0) {
+    throw new Error('Paket sadrži neispravan zapis.');
+  }
+  const base = {id:entry.id, updatedAt:entry.updatedAt};
+  if (entry.deleted === true) return {...base, deleted:true};
+  if (typeof entry.text !== 'string') throw new Error('Paket sadrži neispravan tekst.');
+  if (store === 'messages') return {...base, text:entry.text};
+  if (!['note','file'].includes(entry.kind) || typeof entry.title !== 'string' || typeof entry.source !== 'string') {
+    throw new Error('Paket sadrži neispravan izvor.');
+  }
+  const record = {...base,kind:entry.kind,title:entry.title,source:entry.source,text:entry.text};
+  if (entry.kind === 'file') {
+    if (typeof entry.content !== 'string') throw new Error('Paket sadrži neispravan sadržaj.');
+    record.content = entry.content;
+    record.blob = decodeBlob(entry.data, entry.type);
+  }
+  return record;
+}
+
+get('export').onclick = () => perform(async () => {
+  const snapshot = await refresh();
+  const parts = ['{"format":"FACTOR.AI","version":1,"records":['];
+  let separator = '';
+  for (const {blob,...entry} of snapshot.records) {
+    if (blob) {
+      entry.type = blob.type;
+      entry.data = await encodeBlob(blob);
+    }
+    parts.push(separator,JSON.stringify(entry));
+    separator = ',';
+  }
+  parts.push('],"messages":',JSON.stringify(snapshot.messages),'}');
+  const date = new Date().toISOString().slice(0,10);
+  download(new Blob(parts,{type:'application/json'}),'FACTOR.AI-' + date + '.json');
+  return 'JSON paket je spreman za preuzimanje.';
+});
+
+get('import-form').onsubmit = event => {
+  event.preventDefault();
+  perform(async () => {
+    const pack = JSON.parse(await get('import-file').files[0].text());
+    if (!pack || pack.format !== packageFormat || pack.version !== 1 ||
+        !Array.isArray(pack.records) || !Array.isArray(pack.messages)) {
+      throw new Error('Izaberi važeći FACTOR.AI JSON paket.');
+    }
+    const imported = {
+      records:pack.records.map(entry => validateEntry(entry,'records')),
+      messages:pack.messages.map(entry => validateEntry(entry,'messages'))
+    };
+    let changes = 0;
+    await transaction(['records','messages'],'readwrite', tx => {
+      for (const [name, entries] of Object.entries(imported)) {
+        const store = tx.objectStore(name);
+        const request = store.getAll();
+        request.onsuccess = () => {
+          const map = new Map(request.result.map(entry => [entry.id,entry]));
+          for (const entry of entries) {
+            const previous = map.get(entry.id);
+            if (!previous || entry.updatedAt > previous.updatedAt ||
+                (entry.updatedAt === previous.updatedAt && entry.deleted && !previous.deleted)) {
+              store.put(entry);
+              map.set(entry.id,entry);
+              changes++;
+            }
+          }
+        };
+      }
+    });
+    event.target.reset();
+    await refresh();
+    return 'Završeno. Primijenjeno promjena: ' + changes + '.';
+  });
+};
+
+async function start() {
+  try {
+    database = await openDatabase();
+    database.onversionchange = () => {
+      database.close();
+      get('app').disabled = true;
+      status('Baza je ažurirana u drugom prozoru. Osvježi stranicu.',true);
+    };
+    await refresh();
+    get('app').disabled = false;
+  } catch (error) {
+    status('Lokalna baza se nije otvorila. ' + (error.message || ''), true);
+  }
+}
+
+async function prepareOffline() {
+  try {
+    if (!('serviceWorker' in navigator)) throw new Error();
+    const registration = await navigator.serviceWorker.register('./sw.js');
+    const worker = registration.installing || registration.waiting;
+    if (!registration.active && worker) {
+      await new Promise((resolve,reject) => {
+        function check() {
+          if (worker.state === 'activated') {
+            worker.removeEventListener('statechange',check);
+            resolve();
+          }
+          if (worker.state === 'redundant') {
+            worker.removeEventListener('statechange',check);
+            reject(new Error());
+          }
+        }
+        worker.addEventListener('statechange',check);
+        check();
+      });
+    }
+    await navigator.serviceWorker.ready;
+    get('offline').textContent = 'Spremno za offline rad';
+  } catch {
+    get('offline').textContent = 'Offline priprema nije završena. Otvori HTTPS link uz internet.';
+  }
+}
+
+start();
+prepareOffline();
+</script>
+</body>
+</html>
