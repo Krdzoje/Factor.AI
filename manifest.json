@@ -3,7 +3,7 @@
   "name": "FACTOR.AI",
   "short_name": "FACTOR.AI",
   "lang": "bs",
-  "description": "Lokalni AI asistent i biblioteka dokumenata",
+  "description": "Lokalna biblioteka i pretraga izvora",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
