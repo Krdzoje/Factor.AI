@@ -3,7 +3,7 @@
   "name": "FACTOR.AI",
   "short_name": "FACTOR.AI",
   "lang": "bs",
-  "description": "Lokalni razgovori, dokumenti i alati za učenje",
+  "description": "Lokalna biblioteka i pretraga izvora",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

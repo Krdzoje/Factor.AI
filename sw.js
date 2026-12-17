@@ -2,7 +2,7 @@
 
 const scope = self.registration.scope;
 const prefix = 'factor-ai-shell:' + scope + ':';
-const cacheName = prefix + 'v4';
+const cacheName = prefix + 'v3';
 const home = scope;
 const manifest = new URL('./manifest.json', scope).href;
 
